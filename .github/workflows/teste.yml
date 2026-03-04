@@ -1,0 +1,35 @@
+#-------------------------------------------------------------------------------#
+#            Discover all capabilities of Qodana in our documentation           #
+#             https://www.jetbrains.com/help/qodana/about-qodana.html           #
+#-------------------------------------------------------------------------------#
+
+name: Rodar todos os nossos testes
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+jobs:
+  runs-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v3
+
+      - name: Set up java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '11'
+
+
+      - name: Set up Maven
+        run: |
+          mvn --version
+
+      - name: Build and run testes
+        run: |
+          mvn -Dtest=teste test
+
